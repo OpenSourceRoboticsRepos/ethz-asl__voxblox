@@ -4,23 +4,23 @@ year: 2017
 repo: ethz-asl__voxblox
 url: https://github.com/ethz-asl/voxblox
 commit: c8066b0
-paper: Voxblox: Incremental 3D Euclidean Signed Distance Fields for on-board MAV planning
+paper: "Voxblox: Incremental 3D Euclidean Signed Distance Fields for on-board MAV planning"
 languages: C++ (Python only for docs)
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/run_tests.sh, docker/run_demo.sh, docker/cow_and_lady_esdf.launch, docker/unindex_bag.py
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded first 1.5 GB (HTTP range) of the 4.8 GB Cow-and-Lady data.bag from ETH Research Collection (41.4 s, 906 point clouds), re-indexed and decompressed to 8.3 GB in the cache dir
 demo: 10 voxblox core gtests, then esdf_server (TSDF+incremental ESDF, 5 cm voxels) on 41 s of Cow-and-Lady at real-time rate, generate_mesh -> PLY, save_map -> .vxblx, timing table printed
 run_command: docker build --progress=plain -t osrr/ethz-asl__voxblox:demo . && docker run --rm --name osrr_voxblox -e ROS_MASTER_PORT=11411 -v /data/ecervera/replication_scratch/ethz-asl__voxblox/data:/data osrr/ethz-asl__voxblox:demo
 result: success
-result_detail: gtests 10/10 binaries, 25/25 cases passed; Cow-and-Lady 41 s at 1x: 774/906 clouds integrated (integrate/fast 11.1 ms/cloud, preprocess 6.6 ms), 47 ESDF updates (155.6 ms mean), mesh 123406 vertices / 132738 faces PLY, map 37 MB .vxblx
+result_detail: "gtests 10/10 binaries, 25/25 cases passed; Cow-and-Lady 41 s at 1x: 774/906 clouds integrated (integrate/fast 11.1 ms/cloud, preprocess 6.6 ms), 47 ESDF updates (155.6 ms mean), mesh 123406 vertices / 132738 faces PLY, map 37 MB .vxblx"
 fixes: Cow-and-Lady bag moved to ETH Research Collection (DOI 10.3929/ethz-b-000721636); truncated range download re-indexed (zero index_pos + rosbag reindex); bz2 bag decompressed since on-the-fly decompression played ~3x slower than real time; sim time froze at first /clock so ESDF timer never fired -> use wall time; skipped numpy_eigen/catkin_boost_python_buildtool/catkin_grpc deps (unused)
 image_size: 4.14 GB
 build_minutes: 3
 work_minutes: 35
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
