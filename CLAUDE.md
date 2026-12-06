@@ -73,3 +73,10 @@ docker build --progress=plain -t osrr/ethz-asl__voxblox:demo .
 docker run --rm --name osrr_voxblox -e ROS_MASTER_PORT=11411 -v $PWD/cache:/data osrr/ethz-asl__voxblox:demo
 docker run --rm osrr/ethz-asl__voxblox:demo /voxblox_docker/run_tests.sh
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ethz-asl__voxblox:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ethz-asl__voxblox:demo osrr/ethz-asl__voxblox:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
