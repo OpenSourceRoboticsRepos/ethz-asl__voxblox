@@ -110,7 +110,8 @@ all in the scratch dir.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2017/repos/ethz-asl__voxblox
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ethz-asl__voxblox.git
+cd ethz-asl__voxblox
 docker build --progress=plain -t osrr/ethz-asl__voxblox:demo .
 # gtests only (no data):
 docker run --rm --name osrr_voxblox osrr/ethz-asl__voxblox:demo /voxblox_docker/run_tests.sh
